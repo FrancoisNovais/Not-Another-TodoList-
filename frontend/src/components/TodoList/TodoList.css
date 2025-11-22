@@ -1,0 +1,121 @@
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0;
+}
+
+.todo-list__item {
+  background: transparent;
+  padding: 25px 30px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.todo-list__item:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.todo-list__item--completed .todo-list__text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.todo-list__text {
+  flex: 1;
+  font-size: 17px;
+  color: #fff;
+  font-weight: 400;
+}
+
+/* Checkbox */
+.todo-list__checkbox-wrapper {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.todo-list__checkbox-wrapper input[type="checkbox"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.todo-list__checkbox-custom {
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-list__checkbox-custom::after {
+  content: "✓";
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+
+.todo-list__checkbox-wrapper
+  input[type="checkbox"]:checked
+  ~ .todo-list__checkbox-custom::after {
+  transform: scale(1);
+}
+
+/* Delete button */
+.todo-list__delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.todo-list__item:hover .todo-list__delete-btn {
+  opacity: 1;
+}
+
+.todo-list__delete-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: #ff3b30;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: all 0.25s ease;
+}
+
+.todo-list__delete-btn:hover svg {
+  stroke: #ff1f1f;
+  filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.5));
+}
+
+.todo-list__delete-btn:active svg {
+  transform: scale(0.95);
+}
