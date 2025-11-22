@@ -1,41 +1,84 @@
 import express from 'express';
 import db from '../db.js';
+import { z } from 'zod';
 
 const router = express.Router();
 
-// GET all tasks
+// Schema Zod
+const taskSchema = z.object({
+  label: z.string().min(1, "Le label est requis"),
+  done: z.boolean().optional(),
+}).strict(); // ← IMPORTANT
+
+
+// --- GET all tasks ---
 router.get('/', (req, res) => {
   db.all('SELECT * FROM tasks', [], (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
-    res.json(rows);
+    res.status(200).json(rows);
   });
 });
 
-// POST a task
-router.post('/', (req, res) => {
-  const { label } = req.body;
-  db.run('INSERT INTO tasks (label, done) VALUES (?, ?)', [label, 0], function(err){
-    if(err) return res.status(500).json({ error: err.message });
-    db.get('SELECT * FROM tasks WHERE id = ?', [this.lastID], (err,row) => res.json(row));
-  });
-});
-
-// PUT a task
-router.put('/:id', (req, res) => {
+// --- GET task by id ---
+router.get('/:id', (req, res) => {
   const { id } = req.params;
-  const { label, done } = req.body;
-  db.run('UPDATE tasks SET label = ?, done = ? WHERE id = ?', [label, done ? 1 : 0, id], err => {
-    if(err) return res.status(500).json({ error: err.message });
-    db.get('SELECT * FROM tasks WHERE id = ?', [id], (err,row) => res.json(row));
+  db.get('SELECT * FROM tasks WHERE id = ?', [id], (err, row) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!row) return res.status(404).json({ error: 'Task not found' });
+    res.status(200).json(row);
   });
 });
 
-// DELETE a task
+// --- POST a new task ---
+router.post('/', (req, res) => {
+  try {
+    const data = taskSchema.parse(req.body); // <-- use parse(), pas safeParse
+    const { label, done = false } = data;
+
+    db.run('INSERT INTO tasks (label, done) VALUES (?, ?)', [label, done ? 1 : 0], function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+
+      db.get('SELECT * FROM tasks WHERE id = ?', [this.lastID], (err, row) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.status(201).json(row);
+      });
+    });
+
+  } catch (err) {
+    // Ici, err est un ZodError
+    return res.status(400).json({ error: err.errors });
+  }
+});
+
+
+// --- PUT update a task ---
+router.put('/:id', (req, res) => {
+  const parse = taskSchema.safeParse(req.body);
+  if (!parse.success) return res.status(400).json({ error: parse.error.errors });
+
+  const { id } = req.params;
+  const { label, done } = parse.data;
+
+  db.run('UPDATE tasks SET label = ?, done = ? WHERE id = ?', [label, done ? 1 : 0, id], function(err) {
+    if (err) return res.status(500).json({ error: err.message });
+    if (this.changes === 0) return res.status(404).json({ error: 'Task not found' });
+
+    db.get('SELECT * FROM tasks WHERE id = ?', [id], (err, row) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.status(200).json(row);
+    });
+  });
+});
+
+// --- DELETE a task ---
 router.delete('/:id', (req, res) => {
   const { id } = req.params;
-  db.run('DELETE FROM tasks WHERE id = ?', [id], err => {
-    if(err) return res.status(500).json({ error: err.message });
-    res.json({ success: true });
+
+  db.run('DELETE FROM tasks WHERE id = ?', [id], function(err) {
+    if (err) return res.status(500).json({ error: err.message });
+    if (this.changes === 0) return res.status(404).json({ error: 'Task not found' });
+
+    res.status(204).send(); // DELETE → 204 No Content
   });
 });
 
