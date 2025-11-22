@@ -4,14 +4,17 @@ import { z } from 'zod';
 
 const router = express.Router();
 
-// Schema Zod
+// Zod schema for task validation
 const taskSchema = z.object({
-  label: z.string().min(1, "Le label est requis"),
+  label: z.string().min(1, "Label is required"),
   done: z.boolean().optional(),
-}).strict(); // ← IMPORTANT
+}).strict(); // Reject extra fields
 
-
-// --- GET all tasks ---
+/**
+ * @route GET /tasks
+ * @desc Retrieve all tasks
+ * @returns {Array} List of task objects
+ */
 router.get('/', (req, res) => {
   db.all('SELECT * FROM tasks', [], (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -19,7 +22,12 @@ router.get('/', (req, res) => {
   });
 });
 
-// --- GET task by id ---
+/**
+ * @route GET /tasks/:id
+ * @desc Retrieve a single task by ID
+ * @param {string} id - Task ID
+ * @returns {Object} Task object or 404 if not found
+ */
 router.get('/:id', (req, res) => {
   const { id } = req.params;
   db.get('SELECT * FROM tasks WHERE id = ?', [id], (err, row) => {
@@ -29,10 +37,15 @@ router.get('/:id', (req, res) => {
   });
 });
 
-// --- POST a new task ---
+/**
+ * @route POST /tasks
+ * @desc Create a new task
+ * @body {Object} Task data (label required, done optional)
+ * @returns {Object} Created task object
+ */
 router.post('/', (req, res) => {
   try {
-    const data = taskSchema.parse(req.body); // <-- use parse(), pas safeParse
+    const data = taskSchema.parse(req.body);
     const { label, done = false } = data;
 
     db.run('INSERT INTO tasks (label, done) VALUES (?, ?)', [label, done ? 1 : 0], function(err) {
@@ -45,13 +58,17 @@ router.post('/', (req, res) => {
     });
 
   } catch (err) {
-    // Ici, err est un ZodError
     return res.status(400).json({ error: err.errors });
   }
 });
 
-
-// --- PUT update a task ---
+/**
+ * @route PUT /tasks/:id
+ * @desc Update an existing task by ID
+ * @param {string} id - Task ID
+ * @body {Object} Task data (label required, done optional)
+ * @returns {Object} Updated task object or 404 if not found
+ */
 router.put('/:id', (req, res) => {
   const parse = taskSchema.safeParse(req.body);
   if (!parse.success) return res.status(400).json({ error: parse.error.errors });
@@ -70,7 +87,12 @@ router.put('/:id', (req, res) => {
   });
 });
 
-// --- DELETE a task ---
+/**
+ * @route DELETE /tasks/:id
+ * @desc Remove a task by ID
+ * @param {string} id - Task ID
+ * @returns {204} No content or 404 if not found
+ */
 router.delete('/:id', (req, res) => {
   const { id } = req.params;
 
@@ -78,7 +100,7 @@ router.delete('/:id', (req, res) => {
     if (err) return res.status(500).json({ error: err.message });
     if (this.changes === 0) return res.status(404).json({ error: 'Task not found' });
 
-    res.status(204).send(); // DELETE → 204 No Content
+    res.status(204).send();
   });
 });
 
