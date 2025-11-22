@@ -1,6 +1,6 @@
 import type { Task } from '../../services/tasksApi';
 import './TodoList.css';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface TodoListProps {
   /** Array of tasks to display */
@@ -37,13 +37,45 @@ interface TodoListProps {
  */
 function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const taskRefs = useRef<Map<string, HTMLLIElement>>(new Map());
+  const prevTaskIdsRef = useRef<Set<string>>(new Set());
+
+  // Scroll to newly added task
+  useEffect(() => {
+    const currentTaskIds = new Set(tasks.map(t => t.id));
+    const prevTaskIds = prevTaskIdsRef.current;
+    
+    // Find the new task ID (present in current but not in previous)
+    const newTaskId = Array.from(currentTaskIds).find(id => !prevTaskIds.has(id));
+    
+    if (newTaskId) {
+      const taskElement = taskRefs.current.get(newTaskId);
+      
+      if (taskElement) {
+        taskElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      }
+    }
+    
+    prevTaskIdsRef.current = currentTaskIds;
+  }, [tasks]);
 
   return (
-    <div className="todo-list__wrapper">
+    <div className="todo-list__wrapper" ref={wrapperRef}>
       <ul className="todo-list">
         {tasks.map((task) => (
           <li
             key={task.id}
+            ref={(el) => {
+              if (el) {
+                taskRefs.current.set(task.id, el);
+              } else {
+                taskRefs.current.delete(task.id);
+              }
+            }}
             className={`todo-list__item ${task.done ? 'todo-list__item--completed' : ''}`}
           >
             {/* Checkbox */}
