@@ -7,9 +7,15 @@ export interface Task {
   done: boolean;
 }
 
+/** Data needed to create a task */
+export interface CreateTaskDTO {
+  label: string;
+  done: boolean;
+}
+
 /** Axios instance */
 const api = axios.create({
-  baseURL: 'http://localhost:3000',
+  baseURL: 'http://localhost:3000', // <-- later switch to IPC in Electron
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -18,6 +24,12 @@ export const tasksApi = {
   /** GET /tasks */
   getTasks: async (): Promise<Task[]> => {
     const res = await api.get<Task[]>('/tasks');
+    return res.data;
+  },
+
+  /** POST /tasks */
+  addTask: async (task: CreateTaskDTO): Promise<Task> => {
+    const res = await api.post<Task>('/tasks', task);
     return res.data;
   },
 };
