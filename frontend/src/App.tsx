@@ -1,19 +1,54 @@
-import './App.css';
+import { useCallback, useEffect, useState } from 'react';
+import { tasksApi } from './services/tasksApi';
+import type { Task } from './services/tasksApi';
 import Stats from './components/Stats/Stats';
 import TodoInput from './components/TodoInput/TodoInput';
 import TodoList from './components/TodoList/TodoList';
+import './App.css';
 
 /**
- * Main component of the TodoList application.
+ * Main TodoList application component.
+ *
+ * This component centralizes the business logic:
+ * - Fetch tasks from the API on mount.
+ * - Manage local state for tasks.
+ *
+ * It then passes data and callbacks to child components:
+ * - `TodoList` (displaying tasks)
  */
 function App() {
+  /** State for tasks fetched from the API */
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  /**
+   * Fetch tasks from the API and update the state.
+   */
+  const getTasks = useCallback(async () => {
+    try {
+      const data = await tasksApi.getTasks();
+      setTasks(data);
+    } catch (err) {
+      console.error('Error GET /tasks', err);
+    }
+  }, []);
+
+  console.log(tasks);
+
+  // Initial load of tasks
+  useEffect(() => {
+    getTasks();
+  }, [getTasks]);
+
+  /** Number of remaining (not done) tasks */
+  const remaining = tasks.filter((t) => !t.done).length;
+
   return (
     <div className="app">
       <div className="app__container">
-        <h1 className="app__title">Not Another TodoList <sup>™</sup></h1>
+        <h1 className="app__title">TodoList</h1>
         <TodoInput />
-        <Stats count={1} />
-        <TodoList />
+        <Stats count={remaining} />
+        <TodoList tasks={tasks} />
       </div>
     </div>
   );
