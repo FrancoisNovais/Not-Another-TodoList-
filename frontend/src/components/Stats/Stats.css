@@ -1,0 +1,11 @@
+.stats {
+  background: transparent;
+  padding: 20px 30px;
+  border-radius: 25px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}

@@ -1,4 +1,5 @@
 import './App.css';
+import Stats from './components/Stats/Stats';
 import TodoInput from './components/TodoInput/TodoInput';
 
 /**
@@ -10,6 +11,7 @@ function App() {
       <div className="app__container">
         <h1 className="app__title">Not Another TodoList <sup>™</sup></h1>
         <TodoInput />
+        <Stats count={1} />
       </div>
     </div>
   );
