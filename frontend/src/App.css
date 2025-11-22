@@ -36,6 +36,7 @@
 .app__container {
   width: 100%;
   max-width: 600px;
+  margin: 0.5rem;
   padding: 50px 40px;
   border-radius: 40px;
   background: rgba(255, 255, 255, 0.06);

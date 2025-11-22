@@ -39,6 +39,7 @@ function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   return (
+    <div className="todo-list__wrapper">
     <ul className="todo-list">
       {tasks.map((task) => (
         <li
@@ -112,6 +113,7 @@ function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
         </li>
       ))}
     </ul>
+    </div>
   );
 }
 
