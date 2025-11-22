@@ -15,6 +15,22 @@
     linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
   background-attachment: fixed;
   background-blend-mode: screen;
+  transition: background 0.3s ease;
+}
+
+.app--dark {
+  background: radial-gradient(
+      circle at 25% 20%,
+      rgba(255, 0, 110, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 75% 70%,
+      rgba(102, 126, 234, 0.15),
+      transparent 50%
+    ),
+    radial-gradient(circle at 50% 50%, rgba(255, 195, 0, 0.1), transparent 70%),
+    linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
 }
 
 .app__container {
@@ -25,9 +41,18 @@
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(30px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 50px 100px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5), inset 0 1px 1px
+    rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+/* Container en mode sombre */
+.app--dark .app__container {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8), inset 0 1px 1px
+    rgba(255, 255, 255, 0.05);
 }
 
 .app__title {
@@ -43,4 +68,45 @@
 
 .app__title sup {
   font-weight: 400;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 0.8rem 0.8rem 0.6rem 0.8rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0.06)
+  );
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.35), inset -2px -2px 4px
+    rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(0, 0, 0, 0.05)
+  );
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
 }

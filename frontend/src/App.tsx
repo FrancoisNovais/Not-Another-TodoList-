@@ -25,6 +25,12 @@ function App() {
   /** State for tasks fetched from the API */
   const [tasks, setTasks] = useState<Task[]>([]);
 
+  /** Current UI theme (`light` or `dark`), persisted in localStorage */
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('theme');
+    return saved === 'dark' || saved === 'light' ? saved : 'light';
+  });
+
   /**
    * Fetch tasks from the API and update the state.
    */
@@ -42,8 +48,29 @@ function App() {
     getTasks();
   }, [getTasks]);
 
+  /** Persist theme on each change */
+  useEffect(() => {
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
   /** Number of remaining (not done) tasks */
   const remaining = tasks.filter((t) => !t.done).length;
+
+  /** Toggle light/dark theme */
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  /** Update document title according to task count */
+  useEffect(() => {
+    if (remaining === 0) {
+      document.title = 'Aucune tâche – Not Another TodoList™';
+    } else if (remaining === 1) {
+      document.title = '1 tâche en cours – Not Another TodoList™';
+    } else {
+      document.title = `${remaining} tâches en cours – Not Another TodoList™`;
+    }
+  }, [remaining]);
 
   /**
    * Adds a new task using FormData.
@@ -120,10 +147,39 @@ function App() {
     [tasks, getTasks],
   );
 
+
   return (
-    <div className="app">
+    <div className={`app ${theme === 'dark' ? 'app--dark' : ''}`}>
       <div className="app__container">
-        <h1 className="app__title">TodoList</h1>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label="Changer de thème"
+        >
+          {theme === 'dark' ? (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <title>Mode clair</title>
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          ) : (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <title>Mode sombre</title>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          )}
+        </button>
+        <h1 className="app__title">
+          Not Another TodoList <sup>™</sup>
+        </h1>
         <TodoInput onAddTask={handleAddTask} />
         <Stats count={remaining} />
         <TodoList
