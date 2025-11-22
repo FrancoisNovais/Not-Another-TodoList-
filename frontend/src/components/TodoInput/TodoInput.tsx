@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import './TodoInput.css';
 
 interface TodoInputProps {
@@ -13,8 +14,16 @@ interface TodoInputProps {
  *
  * Renders a text input and a submit button.
  * Calls `onAddTask` when the form is submitted.
+ * Automatically focuses the input on mount.
  */
 function TodoInput({ onAddTask }: TodoInputProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Focus the input when the component mounts
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
   return (
     <form
       className="todo-input"
@@ -27,6 +36,7 @@ function TodoInput({ onAddTask }: TodoInputProps) {
           className="todo-input__field"
           placeholder="Nouvelle tâche..."
           autoComplete="off"
+          ref={inputRef}
         />
         <button type="submit" className="todo-input__button">
           Ajouter
