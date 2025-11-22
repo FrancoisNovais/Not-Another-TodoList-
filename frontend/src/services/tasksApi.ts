@@ -32,6 +32,12 @@ export interface UpdateTaskDTO {
   done: boolean;
 }
 
+/** Data to update only the label */
+export interface UpdateLabelDTO {
+  /** New label */
+  label: string;
+}
+
 /** Axios instance for REST API calls */
 const api = axios.create({
   baseURL: 'http://localhost:3000',
@@ -68,6 +74,17 @@ export const tasksApi = {
    * @returns {Promise<Task>} Updated task object
    */
   updateTask: async (id: string, updated: UpdateTaskDTO): Promise<Task> => {
+    const res = await api.put<Task>(`/tasks/${id}`, updated);
+    return res.data;
+  },
+
+  /**
+   * Update only the label of a task
+   * @param {string} id - Task ID
+   * @param {string} label - New label
+   * @returns {Promise<Task>} Updated task object with new label
+   */
+  updateLabel: async (id: string, updated: UpdateLabelDTO): Promise<Task> => {
     const res = await api.put<Task>(`/tasks/${id}`, updated);
     return res.data;
   },

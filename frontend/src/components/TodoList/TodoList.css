@@ -79,6 +79,65 @@
   transform: scale(1);
 }
 
+/* Edit button */
+.todo-list__edit-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.todo-list__item:hover .todo-list__edit-btn {
+  opacity: 1;
+}
+
+.todo-list__edit-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: #0a84ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: all 0.25s ease;
+}
+
+.todo-list__edit-btn:hover svg {
+  stroke: #007aff;
+  filter: drop-shadow(0 0 8px rgba(10, 132, 255, 0.5));
+}
+
+.todo-list__edit-btn:active svg {
+  transform: scale(0.95);
+}
+
+/* Edit input field */
+.todo-list__edit-field {
+  flex: 1;
+  font-size: 17px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.todo-list__form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
 /* Delete button */
 .todo-list__delete-btn {
   background: none;

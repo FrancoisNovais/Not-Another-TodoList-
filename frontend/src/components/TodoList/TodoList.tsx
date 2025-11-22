@@ -1,9 +1,11 @@
 import type { Task } from '../../services/tasksApi';
 import './TodoList.css';
+import { useState } from 'react';
 
 interface TodoListProps {
   /** Array of tasks to display */
   tasks: Task[];
+
   /**
    * Callback when a task's done state is toggled
    * @param id Task ID
@@ -15,12 +17,27 @@ interface TodoListProps {
    * @param id Task ID
    */
   onDelete: (id: string) => void;
+
+  /**
+   * Callback to update a task's label.
+   * Triggered when the inline edit form is submitted.
+   * @param id Task ID
+   * @param formData Contains the new label under `label`
+   */
+  onUpdateLabel: (id: string, formData: FormData) => void;
 }
 
 /**
- * Component rendering the list of tasks with checkboxes and delete buttons.
+ * Renders the list of tasks, including:
+ * - Checkbox to toggle completion
+ * - Inline editing form for updating the label
+ * - Delete button
+ *
+ * Supports switching into and out of edit mode for each task.
  */
-function TodoList({ tasks, onToggle, onDelete }: TodoListProps) {
+function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
+  const [editingId, setEditingId] = useState<string | null>(null);
+
   return (
     <ul className="todo-list">
       {tasks.map((task) => (
@@ -28,6 +45,7 @@ function TodoList({ tasks, onToggle, onDelete }: TodoListProps) {
           key={task.id}
           className={`todo-list__item ${task.done ? 'todo-list__item--completed' : ''}`}
         >
+          {/* Checkbox */}
           <div className="todo-list__checkbox-wrapper">
             <input
               type="checkbox"
@@ -36,7 +54,47 @@ function TodoList({ tasks, onToggle, onDelete }: TodoListProps) {
             />
             <div className="todo-list__checkbox-custom" />
           </div>
-          <span className="todo-list__text">{task.label}</span>
+
+          {/* Inline label editing */}
+          {editingId === task.id ? (
+            <form
+              className="todo-list__form"
+              action={(formData: FormData) => {
+                onUpdateLabel(task.id, formData);
+                setEditingId(null);
+              }}
+            >
+              <input
+                type="text"
+                name="label"
+                defaultValue={task.label}
+                className="todo-list__edit-field"
+              />
+              <button type="submit" className="todo-list__edit-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <title>Validate update</title>
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </form>
+          ) : (
+            <>
+              <span className="todo-list__text">{task.label}</span>
+              <button
+                type="button"
+                className="todo-list__edit-btn"
+                onClick={() => setEditingId(task.id)}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <title>Edit task</title>
+                  <path d="M3 17.25V21h3.75l11-11.03-3.75-3.75L3 17.25z" />
+                  <path d="M14.06 6.94l3.75 3.75" />
+                </svg>
+              </button>
+            </>
+          )}
+
+          {/* Delete button */}
           <button
             type="button"
             className="todo-list__delete-btn"

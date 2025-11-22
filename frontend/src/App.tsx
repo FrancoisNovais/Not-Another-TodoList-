@@ -97,13 +97,41 @@ function App() {
     [getTasks],
   );
 
+  /**
+   * Updates the label of an existing task.
+   * @param {string} id - Task ID
+   * @param {FormData} formData - Form data containing the new label
+   */
+  const handleUpdateLabel = useCallback(
+    async (id: string, formData: FormData) => {
+      const label = formData.get('label') as string;
+      if (!label?.trim()) return;
+
+      try {
+        const task = tasks.find((t) => t.id === id);
+        if (!task) return;
+
+        await tasksApi.updateLabel(id, { label });
+        getTasks();
+      } catch (err) {
+        console.error('Erreur PUT /tasks (label)', err);
+      }
+    },
+    [tasks, getTasks],
+  );
+
   return (
     <div className="app">
       <div className="app__container">
         <h1 className="app__title">TodoList</h1>
         <TodoInput onAddTask={handleAddTask} />
         <Stats count={remaining} />
-        <TodoList tasks={tasks} onToggle={updateTask} onDelete={deleteTask} />
+        <TodoList
+          tasks={tasks}
+          onToggle={updateTask}
+          onDelete={deleteTask}
+          onUpdateLabel={handleUpdateLabel}
+        />
       </div>
     </div>
   );
