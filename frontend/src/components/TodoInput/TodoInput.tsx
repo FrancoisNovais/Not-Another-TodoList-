@@ -1,9 +1,19 @@
 import './TodoInput.css';
 
 interface TodoInputProps {
+  /**
+   * Callback called when a new task is submitted.
+   * Receives the FormData object from the form.
+   */
   onAddTask: (formData: FormData) => void;
 }
 
+/**
+ * Input component for adding a new task.
+ *
+ * Renders a text input and a submit button.
+ * Calls `onAddTask` when the form is submitted.
+ */
 function TodoInput({ onAddTask }: TodoInputProps) {
   return (
     <form

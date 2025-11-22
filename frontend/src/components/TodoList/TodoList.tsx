@@ -2,11 +2,24 @@ import type { Task } from '../../services/tasksApi';
 import './TodoList.css';
 
 interface TodoListProps {
+  /** Array of tasks to display */
   tasks: Task[];
+  /**
+   * Callback when a task's done state is toggled
+   * @param id Task ID
+   * @param done New done state
+   */
   onToggle: (id: string, done: boolean) => void;
+  /**
+   * Callback to delete a task
+   * @param id Task ID
+   */
   onDelete: (id: string) => void;
 }
 
+/**
+ * Component rendering the list of tasks with checkboxes and delete buttons.
+ */
 function TodoList({ tasks, onToggle, onDelete }: TodoListProps) {
   return (
     <ul className="todo-list">
@@ -30,7 +43,7 @@ function TodoList({ tasks, onToggle, onDelete }: TodoListProps) {
             onClick={() => onDelete(task.id)}
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <title>Supprimer la tâche</title>
+              <title>Delete task</title>
               <path d="M3 6h18" />
               <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
               <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />

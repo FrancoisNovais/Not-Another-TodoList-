@@ -9,15 +9,17 @@ import './App.css';
 /**
  * Main TodoList application component.
  *
- * This component centralizes all business logic:
- * - Fetch tasks from the API on mount.
- * - Manage local state for tasks.
- * - Handle task creation.
+ * Centralizes all business logic:
+ * - Fetches tasks from the API on mount.
+ * - Manages local task state.
+ * - Computes the number of remaining tasks.
+ * - Adds, updates, and deletes tasks via the API.
+ * - Handles light/dark theme persistence in localStorage.
  *
- * It then passes data and callbacks to child components:
- * - `TodoInput` (for adding tasks)
- * - `Stats` (displaying number of remaining tasks)
- * - `TodoList` (displaying tasks)
+ * Passes props to child components:
+ * - `TodoInput` for adding tasks
+ * - `Stats` for showing remaining task count
+ * - `TodoList` for displaying tasks and handling interactions
  */
 function App() {
   /** State for tasks fetched from the API */
@@ -45,6 +47,7 @@ function App() {
 
   /**
    * Adds a new task using FormData.
+   * @param {FormData} formData - Form data containing the task label
    */
   const handleAddTask = async (formData: FormData) => {
     const label = formData.get('task') as string;
@@ -54,12 +57,14 @@ function App() {
       await tasksApi.addTask({ label, done: false });
       getTasks();
     } catch (err) {
-      console.error('Erreur POST /tasks', err);
+      console.error('Error POST /tasks', err);
     }
   };
 
   /**
-   * Update the "done" status of an existing task.
+   * Updates the "done" status of an existing task.
+   * @param {string} id - Task ID
+   * @param {boolean} done - New completion status
    */
   const updateTask = useCallback(
     async (id: string, done: boolean) => {
@@ -70,13 +75,15 @@ function App() {
         await tasksApi.updateTask(id, { label: task.label, done });
         getTasks();
       } catch (err) {
-        console.error('Erreur PUT /tasks', err);
+        console.error('Error PUT /tasks', err);
       }
     },
     [tasks, getTasks],
   );
+
   /**
-   * Deletes a task via the API and then refreshes the list.
+   * Deletes a task via the API and refreshes the list.
+   * @param {string} id - Task ID
    */
   const deleteTask = useCallback(
     async (id: string) => {
@@ -84,7 +91,7 @@ function App() {
         await tasksApi.deleteTask(id);
         getTasks();
       } catch (err) {
-        console.error('Erreur DELETE /tasks', err);
+        console.error('Error DELETE /tasks', err);
       }
     },
     [getTasks],
