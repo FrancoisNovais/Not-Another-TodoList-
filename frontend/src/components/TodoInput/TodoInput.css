@@ -43,8 +43,9 @@
     rgba(255, 255, 255, 0.08),
     rgba(0, 0, 0, 0.06)
   );
-  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.35), inset -2px -2px 4px
-    rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 2px 2px 4px rgba(0, 0, 0, 0.35),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.12);
   cursor: pointer;
   transition: all 0.25s ease;
 }

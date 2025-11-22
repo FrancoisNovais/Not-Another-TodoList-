@@ -13,6 +13,12 @@ export interface CreateTaskDTO {
   done: boolean;
 }
 
+/** Data to update a task */
+export interface UpdateTaskDTO {
+  label: string;
+  done: boolean;
+}
+
 /** Axios instance */
 const api = axios.create({
   baseURL: 'http://localhost:3000', // <-- later switch to IPC in Electron
@@ -30,6 +36,12 @@ export const tasksApi = {
   /** POST /tasks */
   addTask: async (task: CreateTaskDTO): Promise<Task> => {
     const res = await api.post<Task>('/tasks', task);
+    return res.data;
+  },
+
+  /** PUT /tasks/:id */
+  updateTask: async (id: string, updated: UpdateTaskDTO): Promise<Task> => {
+    const res = await api.put<Task>(`/tasks/${id}`, updated);
     return res.data;
   },
 };

@@ -54,9 +54,27 @@ function App() {
       await tasksApi.addTask({ label, done: false });
       getTasks();
     } catch (err) {
-        console.error('Erreur POST /tasks', err);
+      console.error('Erreur POST /tasks', err);
     }
   };
+
+  /**
+   * Update the "done" status of an existing task.
+   */
+  const updateTask = useCallback(
+    async (id: string, done: boolean) => {
+      try {
+        const task = tasks.find((t) => t.id === id);
+        if (!task) return;
+
+        await tasksApi.updateTask(id, { label: task.label, done });
+        getTasks();
+      } catch (err) {
+        console.error('Erreur PUT /tasks', err);
+      }
+    },
+    [tasks, getTasks],
+  );
 
   return (
     <div className="app">
@@ -64,7 +82,7 @@ function App() {
         <h1 className="app__title">TodoList</h1>
         <TodoInput onAddTask={handleAddTask} />
         <Stats count={remaining} />
-        <TodoList tasks={tasks} />
+        <TodoList tasks={tasks} onToggle={updateTask} />
       </div>
     </div>
   );

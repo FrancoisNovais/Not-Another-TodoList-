@@ -1,11 +1,12 @@
-import './TodoList.css';
 import type { Task } from '../../services/tasksApi';
+import './TodoList.css';
 
 interface TodoListProps {
   tasks: Task[];
+  onToggle: (id: string, done: boolean) => void;
 }
 
-function TodoList({ tasks }: TodoListProps) {
+function TodoList({ tasks, onToggle }: TodoListProps) {
   return (
     <ul className="todo-list">
       {tasks.map((task) => (
@@ -14,7 +15,11 @@ function TodoList({ tasks }: TodoListProps) {
           className={`todo-list__item ${task.done ? 'todo-list__item--completed' : ''}`}
         >
           <div className="todo-list__checkbox-wrapper">
-            <input type="checkbox" checked={task.done} readOnly />
+            <input
+              type="checkbox"
+              checked={task.done}
+              onChange={(e) => onToggle(task.id, e.target.checked)}
+            />
             <div className="todo-list__checkbox-custom" />
           </div>
           <span className="todo-list__text">{task.label}</span>
