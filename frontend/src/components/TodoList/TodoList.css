@@ -63,21 +63,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.3s ease;
 }
 
-.todo-list__checkbox-custom::after {
-  content: "✓";
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+.todo-list__checkbox-icon {
+  width: 16px;
+  height: 16px;
+  stroke: #34c759;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
   transform: scale(0);
-  transition: transform 0.2s ease;
+  transition: all 0.25s ease;
 }
 
-.todo-list__checkbox-wrapper
-  input[type="checkbox"]:checked
-  ~ .todo-list__checkbox-custom::after {
+.todo-list__checkbox-wrapper input[type="checkbox"]:checked ~ .todo-list__checkbox-custom .todo-list__checkbox-icon {
   transform: scale(1);
+}
+
+.todo-list__checkbox-wrapper:hover .todo-list__checkbox-custom {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.todo-list__checkbox-wrapper input[type="checkbox"]:checked ~ .todo-list__checkbox-custom {
+  border-color: #34c759;
+  background: rgba(52, 199, 89, 0.15);
+}
+
+.todo-list__checkbox-wrapper input[type="checkbox"]:checked:hover ~ .todo-list__checkbox-custom .todo-list__checkbox-icon {
+  filter: drop-shadow(0 0 8px rgba(52, 199, 89, 0.5));
 }
 
 /* Edit button */

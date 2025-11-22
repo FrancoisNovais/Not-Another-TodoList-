@@ -46,15 +46,20 @@ function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
           key={task.id}
           className={`todo-list__item ${task.done ? 'todo-list__item--completed' : ''}`}
         >
-          {/* Checkbox */}
-          <div className="todo-list__checkbox-wrapper">
-            <input
-              type="checkbox"
-              checked={task.done}
-              onChange={(e) => onToggle(task.id, e.target.checked)}
-            />
-            <div className="todo-list__checkbox-custom" />
-          </div>
+         {/* Checkbox */}
+<div className="todo-list__checkbox-wrapper">
+  <input
+    type="checkbox"
+    checked={task.done}
+    onChange={(e) => onToggle(task.id, e.target.checked)}
+  />
+  <div className="todo-list__checkbox-custom">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="todo-list__checkbox-icon">
+      <title>Mark as complete</title>
+      <path d="M5 13l4 4L19 7" />
+    </svg>
+  </div>
+</div>
 
           {/* Inline label editing */}
           {editingId === task.id ? (
