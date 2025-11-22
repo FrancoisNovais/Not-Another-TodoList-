@@ -44,4 +44,9 @@ export const tasksApi = {
     const res = await api.put<Task>(`/tasks/${id}`, updated);
     return res.data;
   },
+
+  /** DELETE /tasks/:id */
+  deleteTask: async (id: string): Promise<void> => {
+    await api.delete(`/tasks/${id}`);
+  },
 };

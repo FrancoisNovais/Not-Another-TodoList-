@@ -75,6 +75,20 @@ function App() {
     },
     [tasks, getTasks],
   );
+  /**
+   * Deletes a task via the API and then refreshes the list.
+   */
+  const deleteTask = useCallback(
+    async (id: string) => {
+      try {
+        await tasksApi.deleteTask(id);
+        getTasks();
+      } catch (err) {
+        console.error('Erreur DELETE /tasks', err);
+      }
+    },
+    [getTasks],
+  );
 
   return (
     <div className="app">
@@ -82,7 +96,7 @@ function App() {
         <h1 className="app__title">TodoList</h1>
         <TodoInput onAddTask={handleAddTask} />
         <Stats count={remaining} />
-        <TodoList tasks={tasks} onToggle={updateTask} />
+        <TodoList tasks={tasks} onToggle={updateTask} onDelete={deleteTask} />
       </div>
     </div>
   );

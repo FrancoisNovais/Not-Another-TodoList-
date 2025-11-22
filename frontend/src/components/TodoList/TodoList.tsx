@@ -4,9 +4,10 @@ import './TodoList.css';
 interface TodoListProps {
   tasks: Task[];
   onToggle: (id: string, done: boolean) => void;
+  onDelete: (id: string) => void;
 }
 
-function TodoList({ tasks, onToggle }: TodoListProps) {
+function TodoList({ tasks, onToggle, onDelete }: TodoListProps) {
   return (
     <ul className="todo-list">
       {tasks.map((task) => (
@@ -23,7 +24,11 @@ function TodoList({ tasks, onToggle }: TodoListProps) {
             <div className="todo-list__checkbox-custom" />
           </div>
           <span className="todo-list__text">{task.label}</span>
-          <button type="button" className="todo-list__delete-btn">
+          <button
+            type="button"
+            className="todo-list__delete-btn"
+            onClick={() => onDelete(task.id)}
+          >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <title>Supprimer la tâche</title>
               <path d="M3 6h18" />
