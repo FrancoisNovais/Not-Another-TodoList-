@@ -1,0 +1,63 @@
+.todo-input {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.todo-input__wrapper {
+  position: relative;
+  border-radius: 30px;
+}
+
+.todo-input__field {
+  width: 100%;
+  padding: 20px 150px 20px 30px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+  color: #fff;
+}
+
+.todo-input__field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.todo-input__field:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.todo-input__button {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 15px 35px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0.06)
+  );
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.35), inset -2px -2px 4px
+    rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.todo-input__button:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(0, 0, 0, 0.05)
+  );
+}
+
+.todo-input__button:active {
+  transform: translateY(-50%) scale(0.98);
+}
