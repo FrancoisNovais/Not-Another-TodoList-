@@ -19,11 +19,8 @@
 }
 
 .app--dark {
-  background: radial-gradient(
-      circle at 25% 20%,
-      rgba(255, 0, 110, 0.15),
-      transparent 35%
-    ),
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 0, 110, 0.15), transparent 35%),
     radial-gradient(
       circle at 75% 70%,
       rgba(102, 126, 234, 0.15),
@@ -42,18 +39,22 @@
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(30px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5), inset 0 1px 1px
-    rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 50px 100px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
   position: relative;
-  transition: background 0.3s ease, border 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border 0.3s ease;
 }
 
 /* Container en mode sombre */
 .app--dark .app__container {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8), inset 0 1px 1px
-    rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 50px 100px rgba(0, 0, 0, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 
 .app__title {
@@ -83,8 +84,9 @@
     rgba(255, 255, 255, 0.08),
     rgba(0, 0, 0, 0.06)
   );
-  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.35), inset -2px -2px 4px
-    rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 2px 2px 4px rgba(0, 0, 0, 0.35),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.12);
   cursor: pointer;
   transition: all 0.25s ease;
 }

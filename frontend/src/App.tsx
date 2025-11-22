@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { tasksApi } from './services/tasksApi';
 import type { Task } from './services/tasksApi';
 import Stats from './components/Stats/Stats';
@@ -12,6 +12,7 @@ import './App.css';
  * Centralizes all business logic:
  * - Fetches tasks from the API on mount.
  * - Manages local task state.
+ * - Sorts tasks (incomplete first, then completed).
  * - Computes the number of remaining tasks.
  * - Adds, updates, and deletes tasks via the API.
  * - Handles light/dark theme persistence in localStorage.
@@ -52,6 +53,17 @@ function App() {
   useEffect(() => {
     localStorage.setItem('theme', theme);
   }, [theme]);
+
+  /**
+   * Sorted tasks: incomplete tasks first, then completed tasks
+   * This will trigger animations when tasks change status
+   */
+  const sortedTasks = useMemo(() => {
+    return [...tasks].sort((a, b) => {
+      if (a.done === b.done) return 0;
+      return a.done ? 1 : -1;
+    });
+  }, [tasks]);
 
   /** Number of remaining (not done) tasks */
   const remaining = tasks.filter((t) => !t.done).length;
@@ -147,7 +159,6 @@ function App() {
     [tasks, getTasks],
   );
 
-
   return (
     <div className={`app ${theme === 'dark' ? 'app--dark' : ''}`}>
       <div className="app__container">
@@ -183,7 +194,7 @@ function App() {
         <TodoInput onAddTask={handleAddTask} />
         <Stats count={remaining} />
         <TodoList
-          tasks={tasks}
+          tasks={sortedTasks}
           onToggle={updateTask}
           onDelete={deleteTask}
           onUpdateLabel={handleUpdateLabel}
