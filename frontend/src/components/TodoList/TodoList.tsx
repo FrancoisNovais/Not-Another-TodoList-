@@ -40,28 +40,38 @@ function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const taskRefs = useRef<Map<string, HTMLLIElement>>(new Map());
   const prevTaskIdsRef = useRef<Set<string>>(new Set());
+  const editInputRef = useRef<HTMLInputElement>(null);
 
   // Scroll to newly added task
   useEffect(() => {
-    const currentTaskIds = new Set(tasks.map(t => t.id));
+    const currentTaskIds = new Set(tasks.map((t) => t.id));
     const prevTaskIds = prevTaskIdsRef.current;
-    
+
     // Find the new task ID (present in current but not in previous)
-    const newTaskId = Array.from(currentTaskIds).find(id => !prevTaskIds.has(id));
-    
+    const newTaskId = Array.from(currentTaskIds).find(
+      (id) => !prevTaskIds.has(id),
+    );
+
     if (newTaskId) {
       const taskElement = taskRefs.current.get(newTaskId);
-      
+
       if (taskElement) {
         taskElement.scrollIntoView({
           behavior: 'smooth',
-          block: 'nearest'
+          block: 'nearest',
         });
       }
     }
-    
+
     prevTaskIdsRef.current = currentTaskIds;
   }, [tasks]);
+
+  // Focus the input when clicking on edit
+  useEffect(() => {
+    if (editingId) {
+      editInputRef.current?.focus();
+    }
+  }, [editingId]);
 
   return (
     <div className="todo-list__wrapper" ref={wrapperRef}>
@@ -111,6 +121,7 @@ function TodoList({ tasks, onToggle, onDelete, onUpdateLabel }: TodoListProps) {
                   name="label"
                   defaultValue={task.label}
                   className="todo-list__edit-field"
+                  ref={editInputRef}
                 />
                 <button type="submit" className="todo-list__edit-btn">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

@@ -73,16 +73,41 @@ function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  /** Update document title according to task count */
+  /**
+   * Updates the document title based on the number of remaining and total tasks.
+   * - If no tasks exist, title shows: "No tasks – Not Another TodoList™"
+   * - If all tasks are completed, title shows: "All done! – Not Another TodoList™"
+   * - If all tasks are still pending, title shows: "X task(s) in progress – Not Another TodoList™"
+   * - If there is a mix of completed and pending tasks, title shows: "X / Y tasks in progress – Not Another TodoList™"
+   */
   useEffect(() => {
-    if (remaining === 0) {
+    const total = tasks.length;
+
+    if (total === 0) {
       document.title = 'Aucune tâche – Not Another TodoList™';
-    } else if (remaining === 1) {
-      document.title = '1 tâche en cours – Not Another TodoList™';
-    } else {
-      document.title = `${remaining} tâches en cours – Not Another TodoList™`;
+      return;
     }
-  }, [remaining]);
+
+    if (remaining === 0) {
+      document.title = 'Tout complet ! – Not Another TodoList™';
+      return;
+    }
+
+    if (remaining === total) {
+      if (total === 1) {
+        document.title = '1 tâche en cours – Not Another TodoList™';
+      } else {
+        document.title = `${total} tâches en cours – Not Another TodoList™`;
+      }
+      return;
+    }
+
+    if (remaining === 1) {
+      document.title = `1 / ${total} tâche en cours – Not Another TodoList™`;
+    } else {
+      document.title = `${remaining} / ${total} tâches en cours – Not Another TodoList™`;
+    }
+  }, [remaining, tasks.length]);
 
   /**
    * Adds a new task using FormData.
