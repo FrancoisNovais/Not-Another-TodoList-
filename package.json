@@ -1,0 +1,14 @@
+{
+  "name": "not-another-todolist",
+  "private": true,
+  "scripts": {
+    "dev:electron": "pnpm --filter frontend dev & pnpm electron:dev",
+    "electron:dev": "electron electron/main.js",
+    "build:electron": "pnpm build && electron-builder"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^26.6.10",
+    "electron-builder": "^24.13.3"
+  }
+}
