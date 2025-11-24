@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { electron } from '../utils/electron';
 
 /**
  * Task object
@@ -45,56 +46,62 @@ const api = axios.create({
 });
 
 /**
- * Tasks API using REST endpoints
+ * Universal Tasks API
+ * Automatically uses Electron IPC when running in the desktop app,
+ * or Axios REST API when running in React + Express.
  */
 export const tasksApi = {
   /**
    * Fetch all tasks
-   * @returns {Promise<Task[]>} Array of task objects
+   * @returns Array of Task objects
    */
   getTasks: async (): Promise<Task[]> => {
+    if (electron) return electron.invoke('tasks:get');
     const res = await api.get<Task[]>('/tasks');
     return res.data;
   },
 
   /**
    * Create a new task
-   * @param {CreateTaskDTO} task - Task data
-   * @returns {Promise<Task>} Created task object
+   * @param task - Task data
+   * @returns Created Task object
    */
   addTask: async (task: CreateTaskDTO): Promise<Task> => {
+    if (electron) return electron.invoke('tasks:add', task);
     const res = await api.post<Task>('/tasks', task);
     return res.data;
   },
 
   /**
    * Update an existing task
-   * @param {string} id - Task ID
-   * @param {UpdateTaskDTO} updated - Updated task data
-   * @returns {Promise<Task>} Updated task object
+   * @param id - Task ID
+   * @param updated - Updated task data
+   * @returns Updated Task object
    */
   updateTask: async (id: string, updated: UpdateTaskDTO): Promise<Task> => {
+    if (electron) return electron.invoke('tasks:update', { id, updated });
     const res = await api.put<Task>(`/tasks/${id}`, updated);
     return res.data;
   },
 
   /**
    * Update only the label of a task
-   * @param {string} id - Task ID
-   * @param {string} label - New label
-   * @returns {Promise<Task>} Updated task object with new label
+   * @param id - Task ID
+   * @param updated - Label update data
+   * @returns Updated Task object
    */
   updateLabel: async (id: string, updated: UpdateLabelDTO): Promise<Task> => {
+    if (electron) return electron.invoke('tasks:updateLabel', { id, updated });
     const res = await api.put<Task>(`/tasks/${id}`, updated);
     return res.data;
   },
 
   /**
    * Delete a task
-   * @param {string} id - Task ID
-   * @returns {Promise<void>}
+   * @param id - Task ID
    */
   deleteTask: async (id: string): Promise<void> => {
+    if (electron) return electron.invoke('tasks:delete', id);
     await api.delete(`/tasks/${id}`);
   },
 };

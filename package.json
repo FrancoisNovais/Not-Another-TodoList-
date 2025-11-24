@@ -1,14 +1,48 @@
 {
   "name": "not-another-todolist",
   "private": true,
+  "version": "1.0.0",
+  "description": "A universal ToDo List app running with React, Electron and local DB",
+  "author": "François",
+  "main": "electron/main.js",
   "scripts": {
-    "dev:electron": "pnpm --filter frontend dev & pnpm electron:dev",
-    "electron:dev": "electron electron/main.js",
-    "build:electron": "pnpm build && electron-builder"
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:electron": "npm run dev:frontend & npm run electron:dev",
+    "electron:dev": "cross-env NODE_ENV=development electron electron/main.js",
+    "build:frontend": "pnpm --filter frontend build",
+    "build:electron": "npm run build:frontend && electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.7"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
-    "electron": "^26.6.10",
-    "electron-builder": "^24.13.3"
+    "electron": "^39.2.3",
+    "electron-builder": "^26.0.12",
+    "node-gyp": "^9.3.1",
+    "prebuild-install": "^7.1.3"
+  },
+  "build": {
+    "appId": "com.notanothertodolist.app",
+    "productName": "Not Another TodoList",
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sqlite3/**"
+    ],
+    "directories": {
+      "output": "dist-electron"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    }
   }
 }
